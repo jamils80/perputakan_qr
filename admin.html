@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Admin Perpustakaan - SMKN 1 Purwoasri</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body { background-color: #f0f4f8; font-family: 'Poppins', sans-serif; min-height: 100vh; }
+    .login-wrapper { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #1e3c72, #2a5298); padding: 20px; }
+    .login-card { background: #fff; border-radius: 20px; padding: 35px; width: 100%; max-width: 420px; box-shadow: 0 15px 35px rgba(0,0,0,0.3); }
+    .navbar-custom { background: linear-gradient(90deg, #1e3c72, #2a5298); }
+    .card-dashboard { border: none; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+    .nav-pills .nav-link { font-weight: 600; border-radius: 12px; padding: 10px 20px; color: #1e3c72; }
+    .nav-pills .nav-link.active { background-color: #1e3c72; color: #fff; }
+  </style>
+</head>
+<body>
+
+  <!-- HALAMAN LOGIN ADMIN -->
+  <div id="loginSection" class="login-wrapper">
+    <div class="login-card text-center">
+      <div class="d-flex justify-content-center gap-3 mb-3">
+        <img src="https://lh3.googleusercontent.com/d/1MZz8aioQlkFozWDJ1Y7Z1tRj_nZCSWO0" height="50" alt="Logo Jatim">
+        <img src="https://lh3.googleusercontent.com/d/1gj5Xy_Gk9UHulau-_vf3IZuYlQtQN6Jz" height="50" alt="Logo SMKN">
+      </div>
+      <h4 class="fw-bold text-primary mb-1">ADMIN PERPUSTAKAAN</h4>
+      <p class="text-muted small mb-4">SMK Negeri 1 Purwoasri</p>
+
+      <div id="loginAlert" class="alert alert-danger d-none small py-2"></div>
+
+      <form id="formLogin">
+        <div class="mb-3 text-start">
+          <label class="form-label small fw-bold">Username</label>
+          <input type="text" id="loginUser" class="form-control" placeholder="Masukkan username" required>
+        </div>
+        <div class="mb-4 text-start">
+          <label class="form-label small fw-bold">Password</label>
+          <input type="password" id="loginPass" class="form-control" placeholder="Masukkan password" required>
+        </div>
+        <button type="submit" id="btnLogin" class="btn btn-primary w-100 fw-bold py-2 rounded-3">
+          <i class="fa-solid fa-right-to-bracket me-2"></i> MASUK PANEL ADMIN
+        </button>
+      </form>
+      <div class="mt-3">
+        <a href="index.html" class="text-decoration-none small text-secondary"><i class="fa-solid fa-arrow-left me-1"></i> Kembali ke Beranda Peminjaman</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HALAMAN DASHBOARD ADMIN -->
+  <div id="dashboardSection" class="d-none">
+    <nav class="navbar navbar-dark navbar-custom shadow-sm mb-4">
+      <div class="container">
+        <span class="navbar-brand fw-bold"><i class="fa-solid fa-book-open-reader me-2"></i> Admin Perpustakaan Smeksapur</span>
+        <div class="d-flex align-items-center gap-3 text-white">
+          <span class="small d-none d-md-inline" id="infoAdminLogin">Halo, Admin</span>
+          <a href="index.html" class="btn btn-sm btn-outline-light">Scan QR</a>
+          <button class="btn btn-sm btn-danger fw-bold" onclick="logoutAdmin()"><i class="fa-solid fa-power-off"></i> Keluar</button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container pb-5">
+      <!-- NAVIGASI TAB -->
+      <ul class="nav nav-pills mb-4 bg-white p-2 rounded-4 shadow-sm d-inline-flex" role="tablist">
+        <li class="nav-item">
+          <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tabBuku" type="button">
+            <i class="fa-solid fa-book me-2"></i> Data Buku Perpustakaan
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tabAdmin" type="button">
+            <i class="fa-solid fa-users-gear me-2"></i> Manajemen User Admin
+          </button>
+        </li>
+      </ul>
+
+      <div class="tab-content">
+        <!-- TAB 1: MANAJEMEN DATA BUKU -->
+        <div class="tab-pane fade show active" id="tabBuku">
+          <div class="card card-dashboard p-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+              <h5 class="fw-bold mb-0 text-primary">Daftar Koleksi Buku</h5>
+              <div class="d-flex gap-2">
+                <input type="text" id="cariBuku" class="form-control form-control-sm" placeholder="Cari judul / mapel..." onkeyup="filterTabelBuku()">
+                <button class="btn btn-primary btn-sm fw-bold text-nowrap" onclick="bukaModalBuku()">
+                  <i class="fa-solid fa-plus me-1"></i> Tambah Buku
+                </button>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="table table-hover table-bordered align-middle" style="font-size: 0.9rem;">
+                <thead class="table-light text-center">
+                  <tr>
+                    <th width="6%">No</th>
+                    <th width="12%">QR Code</th>
+                    <th>Judul Buku</th>
+                    <th width="24%">Mata Pelajaran</th>
+                    <th width="14%">Status</th>
+                    <th width="18%">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyBuku">
+                  <tr><td colspan="6" class="text-center py-4 text-muted">Memuat data buku...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: MANAJEMEN USER ADMIN -->
+        <div class="tab-pane fade" id="tabAdmin">
+          <div class="card card-dashboard p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 class="fw-bold mb-0 text-primary">Daftar Akun Admin / Petugas</h5>
+              <button class="btn btn-success btn-sm fw-bold" onclick="bukaModalAdmin()">
+                <i class="fa-solid fa-user-plus me-1"></i> Tambah User Admin
+              </button>
+            </div>
+
+            <div class="table-responsive">
+              <table class="table table-hover table-bordered align-middle" style="font-size: 0.9rem;">
+                <thead class="table-light text-center">
+                  <tr>
+                    <th width="6%">No</th>
+                    <th width="20%">Username</th>
+                    <th>Nama Lengkap</th>
+                    <th width="18%">Role</th>
+                    <th width="18%">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyAdmin">
+                  <tr><td colspan="5" class="text-center py-4 text-muted">Memuat data admin...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL TAMBAH / EDIT BUKU -->
+  <div class="modal fade" id="modalBuku" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content" style="border-radius: 16px;">
+        <div class="modal-header bg-primary text-white">
+          <h5 class="modal-title fw-bold" id="judulModalBuku">Tambah Buku Baru</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4">
+          <form id="formBuku">
+            <input type="hidden" id="bukuRowIndex">
+            <div class="mb-3">
+              <label class="form-label fw-bold small">Judul Buku</label>
+              <input type="text" id="bukuJudul" class="form-control" placeholder="Contoh: Administrasi Sistem Jaringan XI TKJ" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-bold small">Mata Pelajaran / Kategori</label>
+              <input type="text" id="bukuMapel" class="form-control" placeholder="Contoh: Teknik Komputer dan Jaringan" required>
+            </div>
+            <div class="mb-4">
+              <label class="form-label fw-bold small">Status Ketersediaan</label>
+              <select id="bukuStatus" class="form-select">
+                <option value="Tersedia">Tersedia</option>
+                <option value="Dipinjam">Dipinjam</option>
+              </select>
+            </div>
+            <button type="submit" id="btnSimpanBuku" class="btn btn-primary w-100 fw-bold py-2">Simpan Data Buku</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL TAMBAH / EDIT USER ADMIN -->
+  <div class="modal fade" id="modalAdmin" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content" style="border-radius: 16px;">
+        <div class="modal-header bg-success text-white">
+          <h5 class="modal-title fw-bold" id="judulModalAdmin">Tambah User Admin</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4">
+          <form id="formAdmin">
+            <input type="hidden" id="adminRowIndex">
+            <div class="mb-3">
+              <label class="form-label fw-bold small">Nama Lengkap Petugas</label>
+              <input type="text" id="adminNama" class="form-control" placeholder="Nama lengkap petugas..." required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-bold small">Username Login</label>
+              <input type="text" id="adminUsername" class="form-control" placeholder="Username tanpa spasi..." required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-bold small">Password</label>
+              <input type="text" id="adminPassword" class="form-control" placeholder="Password login..." required>
+            </div>
+            <div class="mb-4">
+              <label class="form-label fw-bold small">Role / Jabatan</label>
+              <select id="adminRole" class="form-select">
+                <option value="Super Admin">Super Admin</option>
+                <option value="Petugas Perpustakaan">Petugas Perpustakaan</option>
+              </select>
+            </div>
+            <button type="submit" id="btnSimpanAdmin" class="btn btn-success w-100 fw-bold py-2">Simpan Akun Admin</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // GANTI DENGAN URL DEPLOYMENT APPS SCRIPT PERPUSTAKAAN ANDA
+    const RAW_WEB_APP_URL = "https://script.google.com/macros/s/GANTI_DENGAN_ID_DEPLOYMENT_PERPUS_ANDA/exec";
+    const WEB_APP_URL = RAW_WEB_APP_URL.replace(/\/u\/\d+\//, '/');
+
+    let dataBukuGlobal = [];
+    let dataAdminGlobal = [];
+    let modalBukuObj = null;
+    let modalAdminObj = null;
+
+    document.addEventListener("DOMContentLoaded", function() {
+      modalBukuObj = new bootstrap.Modal(document.getElementById('modalBuku'));
+      modalAdminObj = new bootstrap.Modal(document.getElementById('modalAdmin'));
+
+      // Cek sesi login tersimpan
+      const savedUser = sessionStorage.getItem("perpusAdminUser");
+      if (savedUser) {
+        tampilkanDashboard(JSON.parse(savedUser));
+      }
+    });
+
+    // --- LOGIN & LOGOUT ---
+    document.getElementById('formLogin').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btnLogin');
+      const alertBox = document.getElementById('loginAlert');
+      btn.disabled = true;
+      btn.innerText = "Memverifikasi...";
+      alertBox.classList.add('d-none');
+
+      fetch(WEB_APP_URL, {
+        method: 'POST',
+        body: JSON.stringify({
+          action: "loginAdminPerpus",
+          username: document.getElementById('loginUser').value,
+          password: document.getElementById('loginPass').value
+        })
+      })
+      .then(res => res.json())
+      .then(res => {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-right-to-bracket me-2"></i> MASUK PANEL ADMIN';
+        if (res.success) {
+          sessionStorage.setItem("perpusAdminUser", JSON.stringify(res.user));
+          tampilkanDashboard(res.user);
+        } else {
+          alertBox.innerText = res.message || "Login gagal!";
+          alertBox.classList.remove('d-none');
+        }
+      })
+      .catch(() => {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-right-to-bracket me-2"></i> MASUK PANEL ADMIN';
+        alertBox.innerText = "Gagal terhubung ke server Apps Script!";
+        alertBox.classList.remove('d-none');
+      });
+    });
+
+    function tampilkanDashboard(user) {
+      document.getElementById('loginSection').classList.add('d-none');
+      document.getElementById('dashboardSection').classList.remove('d-none');
+      document.getElementById('infoAdminLogin').innerText = `Halo, ${user.nama} (${user.role})`;
+      loadDataBuku();
+      loadDataAdmin();
+    }
+
+    function logoutAdmin() {
+      sessionStorage.removeItem("perpusAdminUser");
+      location.reload();
+    }
+
+    // --- MANAJEMEN DATA BUKU ---
+    function loadDataBuku() {
+      const tbody = document.getElementById('tbodyBuku');
+      tbody.innerHTML = '<tr><td colspan="6" class="text-center py-4 text-muted">Memuat data buku...</td></tr>';
+
+      fetch(`${WEB_APP_URL}?action=getDaftarBukuAdmin`)
+        .then(res => res.json())
+        .then(list => {
+          dataBukuGlobal = list || [];
+          renderTabelBuku(dataBukuGlobal);
+        })
+        .catch(() => {
+          tbody.innerHTML = '<tr><td colspan="6" class="text-center py-4 text-danger">Gagal memuat data buku!</td></tr>';
+        });
+    }
+
+    function renderTabelBuku(list) {
+      const tbody = document.getElementById('tbodyBuku');
+      if (list.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" class="text-center py-4 text-muted">Belum ada data buku.</td></tr>';
+        return;
+      }
+
+      let html = '';
+      list.forEach((b, idx) => {
+        const qrImg = `https://api.qrserver.com/v1/create-qr-code/?size=80x80&data=${encodeURIComponent(b.judul)}`;
+        const badgeStatus = b.status === 'Tersedia' 
+          ? '<span class="badge bg-success">Tersedia</span>' 
+          : '<span class="badge bg-warning text-dark">Dipinjam</span>';
+
+        html += `<tr>
+          <td class="text-center">${idx + 1}</td>
+          <td class="text-center"><img src="${qrImg}" width="55" height="55" alt="QR"></td>
+          <td class="fw-semibold">${b.judul}</td>
+          <td>${b.mapel}</td>
+          <td class="text-center">${badgeStatus}</td>
+          <td class="text-center text-nowrap">
+            <button class="btn btn-sm btn-outline-dark" title="Cetak Label QR" onclick="cetakLabelQR('${b.judul.replace(/'/g, "\\'")}', '${b.mapel.replace(/'/g, "\\'")}')"><i class="fa-solid fa-qrcode"></i></button>
+            <button class="btn btn-sm btn-warning" title="Edit Buku" onclick="editBuku(${b.rowIndex})"><i class="fa-solid fa-pen"></i></button>
+            <button class="btn btn-sm btn-danger" title="Hapus Buku" onclick="hapusBuku(${b.rowIndex}, '${b.judul.replace(/'/g, "\\'")}')"><i class="fa-solid fa-trash"></i></button>
+          </td>
+        </tr>`;
+      });
+      tbody.innerHTML = html;
+    }
+
+    function filterTabelBuku() {
+      const key = document.getElementById('cariBuku').value.toLowerCase();
+      const filtered = dataBukuGlobal.filter(b => 
+        b.judul.toLowerCase().includes(key) || b.mapel.toLowerCase().includes(key)
+      );
+      renderTabelBuku(filtered);
+    }
+
+    function bukaModalBuku() {
+      document.getElementById('judulModalBuku').innerText = "Tambah Buku Baru";
+      document.getElementById('bukuRowIndex').value = "";
+      document.getElementById('formBuku').reset();
+      modalBukuObj.show();
+    }
+
+    function editBuku(rowIndex) {
+      const buku = dataBukuGlobal.find(b => b.rowIndex === rowIndex);
+      if (!buku) return;
+      document.getElementById('judulModalBuku').innerText = "Edit Data Buku";
+      document.getElementById('bukuRowIndex').value = buku.rowIndex;
+      document.getElementById('bukuJudul').value = buku.judul;
+      document.getElementById('bukuMapel').value = buku.mapel;
+      document.getElementById('bukuStatus').value = buku.status;
+      modalBukuObj.show();
+    }
+
+    document.getElementById('formBuku').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btnSimpanBuku');
+      btn.disabled = true;
+      btn.innerText = "Menyimpan...";
+
+      fetch(WEB_APP_URL, {
+        method: 'POST',
+        body: JSON.stringify({
+          action: "simpanBuku",
+          rowIndex: document.getElementById('bukuRowIndex').value,
+          judul: document.getElementById('bukuJudul').value,
+          mapel: document.getElementById('bukuMapel').value,
+          status: document.getElementById('bukuStatus').value
+        })
+      })
+      .then(res => res.json())
+      .then(res => {
+        btn.disabled = false;
+        btn.innerText = "Simpan Data Buku";
+        if (res.success) {
+          modalBukuObj.hide();
+          loadDataBuku();
+        } else {
+          alert(res.message);
+        }
+      });
+    });
+
+    function hapusBuku(rowIndex, judul) {
+      if (!confirm(`Yakin ingin menghapus buku:\n"${judul}"?`)) return;
+      fetch(WEB_APP_URL, {
+        method: 'POST',
+        body: JSON.stringify({ action: "hapusBuku", rowIndex: rowIndex })
+      })
+      .then(res => res.json())
+      .then(res => {
+        if (res.success) loadDataBuku();
+        else alert(res.message);
+      });
+    }
+
+    function cetakLabelQR(judul, mapel) {
+      const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(judul)}`;
+      const w = window.open('', '_blank');
+      w.document.write(`
+        <html><head><title>Cetak QR - ${judul}</title>
+        <style>body{font-family:Arial,sans-serif;text-align:center;padding:20px;} .box{border:2px solid #000;display:inline-block;padding:15px;border-radius:10px;width:240px;} h4{margin:8px 0 4px 0;font-size:12pt;} p{margin:0;font-size:9pt;color:#444;}</style>
+        </head><body>
+          <div class="box">
+            <small><b>PERPUSTAKAAN SMKN 1 PURWOASRI</b></small><br><br>
+            <img src="${qrUrl}" width="160" height="160">
+            <h4>${judul}</h4>
+            <p>${mapel}</p>
+          </div>
+          <script>window.onload=function(){window.print();}<\/script>
+        </body></html>
+      `);
+      w.document.close();
+    }
+
+    // --- MANAJEMEN USER ADMIN ---
+    function loadDataAdmin() {
+      const tbody = document.getElementById('tbodyAdmin');
+      fetch(`${WEB_APP_URL}?action=getDaftarAdmin`)
+        .then(res => res.json())
+        .then(list => {
+          dataAdminGlobal = list || [];
+          let html = '';
+          dataAdminGlobal.forEach((a, idx) => {
+            html += `<tr>
+              <td class="text-center">${idx + 1}</td>
+              <td class="fw-bold text-primary">${a.username}</td>
+              <td>${a.nama}</td>
+              <td class="text-center"><span class="badge bg-secondary">${a.role}</span></td>
+              <td class="text-center">
+                <button class="btn btn-sm btn-warning" onclick="editAdmin(${a.rowIndex})"><i class="fa-solid fa-pen"></i></button>
+                <button class="btn btn-sm btn-danger" onclick="hapusAdmin(${a.rowIndex}, '${a.username}')"><i class="fa-solid fa-trash"></i></button>
+              </td>
+            </tr>`;
+          });
+          tbody.innerHTML = html;
+        });
+    }
+
+    function bukaModalAdmin() {
+      document.getElementById('judulModalAdmin').innerText = "Tambah User Admin";
+      document.getElementById('adminRowIndex').value = "";
+      document.getElementById('formAdmin').reset();
+      modalAdminObj.show();
+    }
+
+    function editAdmin(rowIndex) {
+      const adm = dataAdminGlobal.find(a => a.rowIndex === rowIndex);
+      if (!adm) return;
+      document.getElementById('judulModalAdmin').innerText = "Edit User Admin";
+      document.getElementById('adminRowIndex').value = adm.rowIndex;
+      document.getElementById('adminNama').value = adm.nama;
+      document.getElementById('adminUsername').value = adm.username;
+      document.getElementById('adminPassword').value = adm.password;
+      document.getElementById('adminRole').value = adm.role;
+      modalAdminObj.show();
+    }
+
+    document.getElementById('formAdmin').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btnSimpanAdmin');
+      btn.disabled = true;
+      btn.innerText = "Menyimpan...";
+
+      fetch(WEB_APP_URL, {
+        method: 'POST',
+        body: JSON.stringify({
+          action: "simpanAdmin",
+          rowIndex: document.getElementById('adminRowIndex').value,
+          nama: document.getElementById('adminNama').value,
+          username: document.getElementById('adminUsername').value,
+          password: document.getElementById('adminPassword').value,
+          role: document.getElementById('adminRole').value
+        })
+      })
+      .then(res => res.json())
+      .then(res => {
+        btn.disabled = false;
+        btn.innerText = "Simpan Akun Admin";
+        if (res.success) {
+          modalAdminObj.hide();
+          loadDataAdmin();
+        } else {
+          alert(res.message);
+        }
+      });
+    });
+
+    function hapusAdmin(rowIndex, username) {
+      if (!confirm(`Yakin ingin menghapus akun admin "${username}"?`)) return;
+      fetch(WEB_APP_URL, {
+        method: 'POST',
+        body: JSON.stringify({ action: "hapusAdmin", rowIndex: rowIndex })
+      })
+      .then(res => res.json())
+      .then(res => {
+        if (res.success) loadDataAdmin();
+        else alert(res.message);
+      });
+    }
+  </script>
+</body>
+</html>
