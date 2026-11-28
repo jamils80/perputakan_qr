@@ -34,72 +34,110 @@
 
     .library-bg-container {
       position: fixed;
-      top: 0; left: 0; width: 100%; height: 100%;
-      z-index: 0; overflow: hidden;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      overflow: hidden;
     }
 
     .library-bg-image {
       position: absolute;
-      top: -5%; left: -5%; width: 110%; height: 110%;
+      inset: 0;
+      width: 100%;
+      height: 100%;
       background-image: url('https://lh3.googleusercontent.com/d/1mkopnyuopztm2jR_8iEjx2VM-QtM9EDq');
-      background-size: cover; background-position: center; background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
       opacity: 1;
-      animation: kenBurnsBg 25s ease-in-out infinite alternate;
-    }
-
-    @keyframes kenBurnsBg {
-      0% { transform: scale(1) translate(0, 0); }
-      50% { transform: scale(1.06) translate(-10px, -8px); }
-      100% { transform: scale(1.02) translate(8px, 10px); }
+      filter: contrast(1.04) saturate(1.08);
     }
 
     #crystalSnowCanvas {
       position: fixed;
-      top: 0; left: 0; width: 100%; height: 100%;
+      inset: 0;
+      width: 100%;
+      height: 100%;
       pointer-events: none;
       z-index: 1;
     }
 
     .app-wrapper {
-      position: relative; z-index: 2; padding: 25px 15px; min-height: 100vh;
-      display: flex; flex-direction: column; justify-content: space-between;
+      position: relative;
+      z-index: 2;
+      padding: 25px 15px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
     .header-card {
-      background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(10px);
-      border: 2px solid #ffffff; border-radius: 24px;
-      padding: 30px 25px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25); margin-bottom: 20px;
+      background: rgba(255, 255, 255, 0.76);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      border-radius: 24px;
+      padding: 26px 22px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      margin-bottom: 18px;
     }
 
     .home-logo {
-      width: 280px; height: auto; object-fit: contain; margin-bottom: 15px;
-      filter: drop-shadow(0px 4px 6px rgba(0, 0, 0, 0.08));
+      width: 260px;
+      height: auto;
+      object-fit: contain;
+      margin-bottom: 12px;
+      filter: drop-shadow(0px 3px 6px rgba(0, 0, 0, 0.12));
     }
 
     .header-title { 
-      font-family: 'Fredoka', cursive; font-size: 2.2rem; color: var(--primary-color); margin: 0; line-height: 1.2;
+      font-family: 'Fredoka', cursive;
+      font-size: 2.1rem;
+      color: var(--primary-color);
+      margin: 0;
+      line-height: 1.2;
+      text-shadow: 0 1px 0 rgba(255,255,255,0.8);
     }
 
     .header-subtitle { 
-      color: #475569; font-size: 0.95rem; margin-top: 8px; font-weight: 500; 
+      color: #1e293b;
+      font-size: 0.95rem;
+      margin-top: 6px;
+      font-weight: 600; 
     }
 
     .glass-card {
-      background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px);
-      border: 2px solid #ffffff; border-radius: 24px; padding: 25px;
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.22); margin-bottom: 20px;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.22);
+      margin-bottom: 18px;
     }
 
     .btn-action-start {
       background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
-      color: #ffffff; border: none; font-weight: 600; font-size: 1.05rem;
-      padding: 16px 28px; border-radius: 14px; box-shadow: 0 6px 20px rgba(2, 132, 199, 0.35);
+      color: #ffffff;
+      border: none;
+      font-weight: 600;
+      font-size: 1.05rem;
+      padding: 15px 28px;
+      border-radius: 14px;
+      box-shadow: 0 6px 20px rgba(2, 132, 199, 0.4);
       transition: all 0.3s ease;
     }
 
-    .btn-action-start:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(2, 132, 199, 0.45); color: #fff; }
+    .btn-action-start:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(2, 132, 199, 0.5);
+      color: #fff;
+    }
 
-    .modal-content { background: #ffffff; border: none; border-radius: 24px; box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25); overflow: hidden; }
+    .modal-content { background: #ffffff; border: none; border-radius: 24px; box-shadow: 0 25px 50px rgba(0, 0, 0, 0.28); overflow: hidden; }
     .modal-header { background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%); border-bottom: 1px solid #7dd3fc; padding: 18px 24px; }
     .modal-title { font-family: 'Fredoka', cursive; color: #0369a1; }
     
@@ -108,8 +146,13 @@
     
     .btn-submit {
       background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-      color: #fff; font-weight: 600; border: none; padding: 12px; border-radius: 12px;
-      box-shadow: 0 5px 15px rgba(16, 185, 129, 0.3); transition: all 0.3s ease;
+      color: #fff;
+      font-weight: 600;
+      border: none;
+      padding: 12px;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(16, 185, 129, 0.3);
+      transition: all 0.3s ease;
     }
 
     .status-badge { display: inline-block; padding: 5px 14px; border-radius: 50px; font-weight: 700; font-size: 0.8rem; }
@@ -119,11 +162,12 @@
       text-align: center;
       color: #ffffff;
       background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(6px);
       padding: 8px 16px;
       border-radius: 50px;
       font-size: 0.85rem;
       font-weight: 500;
-      margin-top: 15px;
+      margin-top: 12px;
     }
 
     #reader { width: 100%; max-width: 450px; margin: 0 auto; background: #000; border-radius: 12px; overflow: hidden; min-height: 250px; }
@@ -131,6 +175,7 @@
 </head>
 <body>
 
+  <!-- BACKGROUND JERNIH TANPA OVERLAY / WATERMARK -->
   <div class="library-bg-container">
     <div class="library-bg-image"></div>
   </div>
@@ -138,7 +183,7 @@
   <!-- CANVAS ANIMASI CRYSTAL SALJU -->
   <canvas id="crystalSnowCanvas"></canvas>
 
-  <div class="container app-wrapper" style="max-width: 650px;">
+  <div class="container app-wrapper" style="max-width: 580px;">
     <div>
       <div class="header-card text-center">
         <div>
@@ -154,13 +199,13 @@
           <h5 class="m-0 fw-bold text-dark">Pemindai QR Code</h5>
         </div>
         
-        <p class="text-muted small mb-4">Tekan tombol di bawah untuk membuka pemindai kamera atau mencetak laporan.</p>
+        <p class="text-dark small mb-4">Tekan tombol di bawah untuk membuka pemindai kamera atau mencetak laporan.</p>
 
         <button id="btnStart" class="btn btn-action-start w-100 mb-3" onclick="openScannerModal()">
           <i class="fa-solid fa-camera me-2"></i> Buka Kamera Scan
         </button>
 
-        <button class="btn btn-outline-primary w-100 py-2 rounded-3 fw-bold" onclick="openModalLaporan()">
+        <button class="btn btn-light border-primary text-primary w-100 py-2 rounded-3 fw-bold" onclick="openModalLaporan()">
           <i class="fa-solid fa-print me-2"></i> Cetak Laporan Bulanan
         </button>
       </div>
@@ -171,13 +216,13 @@
             <div class="d-flex align-items-center justify-content-center gap-2 text-primary mb-1 fw-bold">
               <i class="fa-solid fa-book-open"></i> Peminjaman
             </div>
-            <p class="small text-muted mb-0">Scan QR → Pilih Kelas & Nama</p>
+            <p class="small text-dark mb-0">Scan QR → Pilih Kelas & Nama</p>
           </div>
           <div class="col-6">
             <div class="d-flex align-items-center justify-content-center gap-2 text-success mb-1 fw-bold">
               <i class="fa-solid fa-rotate-left"></i> Pengembalian
             </div>
-            <p class="small text-muted mb-0">Scan QR → Konfirmasi Selesai</p>
+            <p class="small text-dark mb-0">Scan QR → Konfirmasi Selesai</p>
           </div>
         </div>
       </div>
@@ -704,7 +749,7 @@
     window.addEventListener('resize', resize);
     resize();
 
-    for (let i = 0; i < 45; i++) {
+    for (let i = 0; i < 48; i++) {
       crystals.push({
         x: Math.random() * w,
         y: Math.random() * h,
@@ -713,7 +758,7 @@
         sway: Math.random() * Math.PI * 2,
         rot: Math.random() * Math.PI * 2,
         vRot: (Math.random() - 0.5) * 0.02,
-        alpha: Math.random() * 0.4 + 0.55
+        alpha: Math.random() * 0.35 + 0.65
       });
     }
 
@@ -722,8 +767,8 @@
       ctx.translate(c.x, c.y);
       ctx.rotate(c.rot);
       ctx.strokeStyle = `rgba(255, 255, 255, ${c.alpha})`;
-      ctx.shadowColor = 'rgba(2, 132, 199, 0.85)';
-      ctx.shadowBlur = 7;
+      ctx.shadowColor = 'rgba(15, 23, 42, 0.75)';
+      ctx.shadowBlur = 5;
       ctx.lineWidth = 1.6;
       ctx.lineCap = 'round';
 
