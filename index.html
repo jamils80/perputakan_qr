@@ -29,7 +29,7 @@
       overflow-x: hidden;
       position: relative;
       color: var(--text-dark);
-      background-color: #e0f2fe;
+      background-color: #0f172a;
     }
 
     .library-bg-container {
@@ -43,7 +43,7 @@
       top: -5%; left: -5%; width: 110%; height: 110%;
       background-image: url('https://lh3.googleusercontent.com/d/1mkopnyuopztm2jR_8iEjx2VM-QtM9EDq');
       background-size: cover; background-position: center; background-repeat: no-repeat;
-      opacity: 0.35; filter: saturate(1.4) contrast(1.05);
+      opacity: 1;
       animation: kenBurnsBg 25s ease-in-out infinite alternate;
     }
 
@@ -51,11 +51,6 @@
       0% { transform: scale(1) translate(0, 0); }
       50% { transform: scale(1.06) translate(-10px, -8px); }
       100% { transform: scale(1.02) translate(8px, 10px); }
-    }
-
-    .bg-overlay {
-      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-      background: linear-gradient(135deg, rgba(186, 230, 253, 0.78) 0%, rgba(224, 242, 254, 0.72) 50%, rgba(240, 249, 255, 0.78) 100%);
     }
 
     #crystalSnowCanvas {
@@ -71,9 +66,9 @@
     }
 
     .header-card {
-      background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(12px);
-      border: 2px solid rgba(255, 255, 255, 0.8); border-radius: 24px;
-      padding: 30px 25px; box-shadow: 0 12px 30px rgba(2, 132, 199, 0.12); margin-bottom: 20px;
+      background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(10px);
+      border: 2px solid #ffffff; border-radius: 24px;
+      padding: 30px 25px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25); margin-bottom: 20px;
     }
 
     .home-logo {
@@ -90,9 +85,9 @@
     }
 
     .glass-card {
-      background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px);
       border: 2px solid #ffffff; border-radius: 24px; padding: 25px;
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08); margin-bottom: 20px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.22); margin-bottom: 20px;
     }
 
     .btn-action-start {
@@ -104,7 +99,7 @@
 
     .btn-action-start:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(2, 132, 199, 0.45); color: #fff; }
 
-    .modal-content { background: #ffffff; border: none; border-radius: 24px; box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15); overflow: hidden; }
+    .modal-content { background: #ffffff; border: none; border-radius: 24px; box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25); overflow: hidden; }
     .modal-header { background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%); border-bottom: 1px solid #7dd3fc; padding: 18px 24px; }
     .modal-title { font-family: 'Fredoka', cursive; color: #0369a1; }
     
@@ -120,7 +115,16 @@
     .status-badge { display: inline-block; padding: 5px 14px; border-radius: 50px; font-weight: 700; font-size: 0.8rem; }
     .badge-pinjam { background: #fee2e2; color: #dc2626; border: 1px solid #fca5a5; }
     .badge-kembali { background: #dcfce7; color: #16a34a; border: 1px solid #86efac; }
-    .app-footer { text-align: center; color: #64748b; font-size: 0.85rem; font-weight: 500; margin-top: 15px; }
+    .app-footer {
+      text-align: center;
+      color: #ffffff;
+      background: rgba(15, 23, 42, 0.72);
+      padding: 8px 16px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-top: 15px;
+    }
 
     #reader { width: 100%; max-width: 450px; margin: 0 auto; background: #000; border-radius: 12px; overflow: hidden; min-height: 250px; }
   </style>
@@ -129,7 +133,6 @@
 
   <div class="library-bg-container">
     <div class="library-bg-image"></div>
-    <div class="bg-overlay"></div>
   </div>
 
   <!-- CANVAS ANIMASI CRYSTAL SALJU -->
@@ -701,7 +704,7 @@
     window.addEventListener('resize', resize);
     resize();
 
-    for (let i = 0; i < 42; i++) {
+    for (let i = 0; i < 45; i++) {
       crystals.push({
         x: Math.random() * w,
         y: Math.random() * h,
@@ -710,7 +713,7 @@
         sway: Math.random() * Math.PI * 2,
         rot: Math.random() * Math.PI * 2,
         vRot: (Math.random() - 0.5) * 0.02,
-        alpha: Math.random() * 0.45 + 0.35
+        alpha: Math.random() * 0.4 + 0.55
       });
     }
 
@@ -719,19 +722,17 @@
       ctx.translate(c.x, c.y);
       ctx.rotate(c.rot);
       ctx.strokeStyle = `rgba(255, 255, 255, ${c.alpha})`;
-      ctx.shadowColor = 'rgba(14, 165, 233, 0.55)';
-      ctx.shadowBlur = 6;
-      ctx.lineWidth = 1.4;
+      ctx.shadowColor = 'rgba(2, 132, 199, 0.85)';
+      ctx.shadowBlur = 7;
+      ctx.lineWidth = 1.6;
       ctx.lineCap = 'round';
 
-      // Gambar 6 cabang kristal salju simetris
       for (let i = 0; i < 6; i++) {
         ctx.rotate(Math.PI / 3);
         ctx.beginPath();
         ctx.moveTo(0, 0);
         ctx.lineTo(0, -c.size);
 
-        // Cabang samping kristal
         const branchPos = -c.size * 0.6;
         const branchLen = c.size * 0.32;
         ctx.moveTo(0, branchPos);
@@ -741,10 +742,9 @@
         ctx.stroke();
       }
 
-      // Titik kilau tengah
       ctx.beginPath();
-      ctx.arc(0, 0, 1.5, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(c.alpha + 0.3, 1)})`;
+      ctx.arc(0, 0, 1.6, 0, Math.PI * 2);
+      ctx.fillStyle = '#ffffff';
       ctx.fill();
 
       ctx.restore();
